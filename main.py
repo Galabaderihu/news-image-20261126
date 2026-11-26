@@ -36,6 +36,8 @@ def load_page() -> bytes:
         raise ValueError(f"{page_path} does not start with a PNG signature")
     if len(blob) < 24:
         raise ValueError(f"{page_path} is too short to hold a PNG header")
+    if blob[12:16] != b"IHDR":
+        raise ValueError(f"{page_path} has no IHDR chunk; not the expected PNG")
     width = int.from_bytes(blob[16:20], "big")
     height = int.from_bytes(blob[20:24], "big")
     if width > MAX_SIDE or height > MAX_SIDE:
